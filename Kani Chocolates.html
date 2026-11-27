@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kani Chocolates – Sweetness in Every Bite</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--brown:#4a2616;--brown2:#6b3a22;--cream:#fbf1de;--beige:#f3e2c3;--caramel:#c98a3d;--gold:#e8b94a;--pink:#e86a8a;--bg:#fbf1de;--card:#fffaf0;--text:#3a1d10;--muted:#7a5a46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#24120a;--card:#33190e;--text:#f7e8cf;--muted:#d1b08f;--beige:#3b1e11;--cream:#2c160c}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+h1,h2,.logo{font-family:Pacifico,cursive;font-weight:400}
+section{padding:70px 6%;position:relative}
+h2{font-size:clamp(28px,5vw,42px);text-align:center;margin:0 0 8px;color:var(--brown2)}
+@media (prefers-color-scheme:dark){h2{color:var(--gold)}}
+.sub{text-align:center;color:var(--muted);margin:0 auto 36px;max-width:560px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(10px + env(safe-area-inset-top,0px)) 5% 10px;background:linear-gradient(#3a1b0e,#4a2616);box-shadow:0 4px 16px #0004}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#3a1b0e;z-index:21}
+.logo{color:var(--gold);font-size:22px;text-decoration:none}
+.links{display:flex;gap:18px;align-items:center}
+.links a{color:#f7e3bf;text-decoration:none;font-size:14px;font-weight:500}
+.links a:hover{color:var(--gold)}
+.cartbtn{background:var(--gold);color:var(--brown);border:0;border-radius:20px;padding:8px 14px;font-weight:600;cursor:pointer;font-family:inherit}
+#burger{display:none;background:none;border:0;color:var(--gold);font-size:26px;cursor:pointer}
+@media(max-width:820px){#burger{display:block}.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:#3a1b0e;padding:16px;display:none}.links.open{display:flex}}
+#home{min-height:100vh;padding-top:110px;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:20px;color:#fbefd8;background:radial-gradient(circle at 20% 20%,#7a4528,transparent 50%),radial-gradient(circle at 80% 80%,#2e150a,transparent 55%),linear-gradient(135deg,#4a2616,#2a1309);overflow:hidden}
+@media(max-width:820px){#home{grid-template-columns:1fr;text-align:center}}
+#home h1{font-size:clamp(40px,8vw,72px);margin:0;color:var(--gold);text-shadow:0 4px 0 #2a1309}
+#home p{font-size:18px;max-width:480px;margin:14px auto 26px 0}
+@media(max-width:820px){#home p{margin:14px auto 26px}}
+.tag{display:inline-block;background:#ffffff18;border:1px dashed var(--gold);padding:4px 14px;border-radius:20px;font-size:13px;letter-spacing:1px}
+.btn{display:inline-block;background:linear-gradient(#f3c85c,#c98a3d);color:var(--brown);padding:14px 32px;border-radius:30px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:16px;box-shadow:0 6px 0 #8a5a1f,0 10px 20px #0005;transition:.2s}
+.btn:hover{transform:translateY(3px);box-shadow:0 3px 0 #8a5a1f}
+.mascot{width:min(380px,80%);margin:auto;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 20px 20px #0008)}
+@keyframes float{50%{transform:translateY(-16px) rotate(2deg)}}
+.spark{position:absolute;color:var(--gold);animation:tw 2.5s infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.2;transform:scale(1.5) rotate(20deg)}}
+.drip{position:absolute;left:0;right:0;bottom:-1px;height:50px;background:var(--bg);clip-path:polygon(0 60%,8% 40%,16% 70%,26% 35%,36% 75%,46% 40%,58% 70%,68% 35%,78% 72%,88% 40%,100% 65%,100% 100%,0 100%)}
+#about{background:var(--beige);text-align:center}
+#about .box{max-width:720px;margin:auto;background:var(--card);border-radius:28px;padding:34px;box-shadow:0 10px 30px #4a261622;border:2px dashed var(--caramel)}
+#about q{display:block;font-family:Pacifico;font-size:24px;color:var(--caramel);margin-bottom:14px;quotes:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:30px}
+.tools input{padding:10px 18px;border-radius:24px;border:2px solid var(--caramel);background:var(--card);color:var(--text);font-family:inherit;min-width:220px}
+.chip{padding:9px 18px;border-radius:24px;border:2px solid var(--caramel);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;font-weight:500}
+.chip.on{background:var(--brown2);color:#fff;border-color:var(--brown2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px;max-width:1150px;margin:auto}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:0 8px 24px #4a261622;transition:.3s;border:1px solid #c98a3d44}
+.card:hover{transform:translateY(-10px) rotate(-1deg);box-shadow:0 18px 36px #4a261644}
+.card .art{background:linear-gradient(135deg,#f3e2c3,#e8c48a);padding:18px;display:grid;place-items:center;height:190px}
+.card:hover svg{transform:scale(1.12) rotate(6deg)}
+.card svg{width:130px;height:130px;transition:.4s;filter:drop-shadow(0 8px 6px #0004)}
+.card .in{padding:18px}
+.card h3{margin:0 0 6px;color:var(--brown2)}
+@media (prefers-color-scheme:dark){.card h3{color:var(--gold)}}
+.card p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center}
+.price{font-weight:600;font-size:18px;color:var(--caramel)}
+.add{background:var(--brown2);color:#fff;border:0;border-radius:20px;padding:9px 14px;cursor:pointer;font-family:inherit}
+.add:hover{background:var(--caramel)}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;max-width:1000px;margin:auto}
+.spec div{text-align:center;background:var(--card);padding:30px 20px;border-radius:28px;border:2px solid var(--gold)}
+.spec .ic{font-size:46px;display:block;animation:float 3s ease-in-out infinite}
+.spec h3{font-family:Pacifico;font-weight:400;color:var(--caramel);margin:8px 0}
+.spec p{margin:0;color:var(--muted);font-size:14px}
+#gallery{background:var(--beige)}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:130px;gap:14px;max-width:1000px;margin:auto}
+.gal div{border-radius:22px;display:grid;place-items:center;font-size:48px;transition:.3s;box-shadow:inset 0 0 30px #0003,0 6px 14px #0003;cursor:pointer}
+.gal div:hover{transform:scale(1.06) rotate(-2deg);z-index:2}
+.gal .t{grid-row:span 2}.gal .w{grid-column:span 2}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,1fr)}}
+.ct{display:grid;grid-template-columns:1fr 1fr;gap:30px;max-width:950px;margin:auto}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+form,.side{background:var(--card);padding:26px;border-radius:24px;box-shadow:0 8px 24px #4a261622}
+form input,form textarea{width:100%;padding:12px;margin-bottom:12px;border-radius:14px;border:2px solid #c98a3d66;font-family:inherit;background:var(--bg);color:var(--text)}
+.wa{background:#25d366;color:#fff;box-shadow:0 6px 0 #178a43}
+.soc{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.soc a{background:var(--brown2);color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:14px}
+.soc a:hover{background:var(--caramel)}
+footer{background:#2a1309;color:#f0d9b0;text-align:center;padding:28px 6% calc(28px + env(safe-area-inset-bottom,0px))}
+#shade{position:fixed;inset:0;background:#0007;z-index:30;display:none}
+#cart{position:fixed;top:0;right:0;bottom:0;width:min(400px,100%);background:var(--card);z-index:31;transform:translateX(105%);transition:.35s;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 18px calc(18px + env(safe-area-inset-bottom,0px))}
+#cart.open{transform:none}
+#cart h3{font-family:Pacifico;font-weight:400;font-size:24px;margin:0 0 10px;color:var(--caramel)}
+#items{flex:1;overflow:auto}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed #c98a3d88}
+.it b{flex:1;font-size:14px}
+.q button{width:26px;height:26px;border-radius:50%;border:0;background:var(--gold);cursor:pointer;font-weight:700}
+.q span{display:inline-block;min-width:22px;text-align:center}
+.rm{background:none;border:0;cursor:pointer;font-size:18px}
+.tot{display:flex;justify-content:space-between;font-weight:600;font-size:20px;padding:14px 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,100px);background:var(--brown);color:var(--gold);padding:12px 22px;border-radius:24px;z-index:40;transition:.3s}
+#toast.show{transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(30px);transition:.8s}.rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#home">Kani Chocolates</a>
+ <div class="links" id="links">
+  <a href="#about">About</a><a href="#products">Products</a><a href="#specialities">Specialities</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a>
+ </div>
+ <div><button class="cartbtn" id="openCart">🛒 <span id="cnt">0</span></button> <button id="burger" aria-label="Menu">☰</button></div>
+</nav>
+
+<section id="home">
+ <span class="spark" style="top:18%;left:8%;font-size:26px">✨</span><span class="spark" style="top:30%;right:10%;font-size:20px;animation-delay:.8s">✨</span><span class="spark" style="bottom:22%;left:42%;font-size:22px;animation-delay:1.4s">❤️</span>
+ <div>
+  <span class="tag">🍫 Handcrafted with love</span>
+  <h1>Kani Chocolates</h1>
+  <p>Sweetness in Every Bite ❤️<br>Rich, creamy, handmade chocolates that melt your worries away.</p>
+  <a class="btn" href="#products">Order Now 🍫</a>
+ </div>
+ <svg class="mascot" viewBox="0 0 200 240" aria-label="Smiling chocolate character with chef hat">
+  <ellipse cx="100" cy="42" rx="62" ry="34" fill="#fff"/><circle cx="55" cy="55" r="26" fill="#fff"/><circle cx="145" cy="55" r="26" fill="#fff"/><circle cx="100" cy="28" r="28" fill="#fff"/>
+  <rect x="58" y="62" width="84" height="22" rx="6" fill="#f3e2c3"/>
+  <rect x="45" y="80" width="110" height="140" rx="26" fill="#5a2e1a"/>
+  <rect x="45" y="80" width="110" height="140" rx="26" fill="none" stroke="#3a1b0e" stroke-width="4"/>
+  <path d="M100 84v136M45 150h110" stroke="#3a1b0e" stroke-width="3"/>
+  <path d="M58 92q12-6 30-4" stroke="#fff" stroke-opacity=".35" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="80" cy="130" r="9" fill="#fff"/><circle cx="120" cy="130" r="9" fill="#fff"/><circle cx="82" cy="132" r="5" fill="#2a1309"/><circle cx="122" cy="132" r="5" fill="#2a1309"/>
+  <ellipse cx="66" cy="152" rx="9" ry="5" fill="#e86a8a" opacity=".7"/><ellipse cx="134" cy="152" rx="9" ry="5" fill="#e86a8a" opacity=".7"/>
+  <path d="M82 158q18 20 36 0z" fill="#fff" stroke="#2a1309" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M100 180l-4-5a5 5 0 018-4 5 5 0 018 4z" fill="#e8b94a" transform="translate(-4 8) scale(1.05)"/>
+ </svg>
+ <div class="drip"></div>
+</section>
+
+<section id="about"><div class="box rv">
+ <h2>Our Story</h2>
+ <q>A Little Bite of Happiness</q>
+ <p>Kani Chocolates began with a simple dream: to turn everyday moments into sweet celebrations. Every bar, cookie and truffle is made in small batches with natural ingredients, a pinch of patience and a whole lot of love.</p>
+ <p>From the first melt to the last crumb, we hope each bite brings a smile to your face. ❤️</p>
+</div></section>
+
+<section id="products">
+ <h2>Our Products</h2><p class="sub">Pick your favourites and order in a few taps.</p>
+ <div class="tools">
+  <input id="q" type="search" placeholder="🔍 Search chocolates…" aria-label="Search">
+  <button class="chip on" data-c="All">All</button><button class="chip" data-c="Bars">Bars</button><button class="chip" data-c="Treats">Treats</button>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="specialities" style="background:var(--bg)">
+ <h2>Our Specialities</h2><p class="sub">What makes every Kani bite special.</p>
+ <div class="spec">
+  <div class="rv"><span class="ic">🌿</span><h3>100% Natural</h3><p>Real cocoa, real ingredients, nothing artificial.</p></div>
+  <div class="rv"><span class="ic">😋</span><h3>Delicious Taste</h3><p>Silky, rich and perfectly balanced sweetness.</p></div>
+  <div class="rv"><span class="ic">💝</span><h3>Made with Love</h3><p>Handcrafted in small batches with care.</p></div>
+ </div>
+</section>
+
+<section id="gallery">
+ <h2>Sweet Gallery</h2><p class="sub">A peek into our chocolate world.</p>
+ <div class="gal">
+  <div class="t" style="background:linear-gradient(160deg,#6b3a22,#2a1309)">🍫</div>
+  <div style="background:linear-gradient(135deg,#f3c85c,#c98a3d)">🍪</div>
+  <div class="w" style="background:linear-gradient(135deg,#e86a8a,#f5a3b6)">🍓</div>
+  <div style="background:linear-gradient(135deg,#8a5a3a,#4a2616)">🌰</div>
+  <div class="w" style="background:linear-gradient(135deg,#4a2616,#8a5a3a)">🍬</div>
+  <div class="t" style="background:linear-gradient(160deg,#fbe3b0,#c98a3d)">☕</div>
+  <div style="background:linear-gradient(135deg,#2a1309,#6b3a22)">✨</div>
+  <div style="background:linear-gradient(135deg,#f5a3b6,#e8b94a)">💖</div>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>Contact Us</h2><p class="sub">Questions, gifts or bulk orders? We’d love to hear from you.</p>
+ <div class="ct">
+  <form id="form">
+   <input id="fn" required placeholder="Your name"><input id="fp" required placeholder="Phone / Email"><textarea id="fm" rows="4" required placeholder="Your message"></textarea>
+   <button class="btn" type="submit">Send Message 💌</button>
+  </form>
+  <div class="side">
+   <h3 style="font-family:Pacifico;font-weight:400;color:var(--caramel)">Order on WhatsApp</h3>
+   <p>Prefer chatting? Send us your order directly.</p>
+   <a class="btn wa" id="wa" target="_blank" rel="noopener" href="#">💬 Order on WhatsApp</a>
+   <div class="soc"><a href="#" target="_blank" rel="noopener">Instagram</a><a href="#" target="_blank" rel="noopener">Facebook</a><a href="#" target="_blank" rel="noopener">YouTube</a></div>
+  </div>
+ </div>
+</section>
+
+<footer>Kani Chocolates · Sweetness in Every Bite ❤️<br><small>© 2026 Kani Chocolates. All rights reserved.</small></footer>
+
+<div id="shade"></div>
+<aside id="cart" aria-label="Shopping cart">
+ <div class="row"><h3>Your Cart 🛒</h3><button class="rm" id="closeCart" aria-label="Close">✕</button></div>
+ <div id="items"></div>
+ <div class="tot"><span>Total</span><span id="total">₹0</span></div>
+ <a class="btn wa" id="checkout" target="_blank" rel="noopener" href="#" style="text-align:center">Checkout on WhatsApp</a>
+</aside>
+<div id="toast"></div>
+
+<script>
+const WA="919999999999"; /* replace with your WhatsApp number (country code + number) */
+const P=[
+ {id:1,n:"Classic Chocolate Bar",d:"Smooth, creamy milk chocolate bar.",p:120,c:"Bars",t:"bar",col:"#6b3a22"},
+ {id:2,n:"Hazelnut Delight",d:"Milk chocolate loaded with crunchy hazelnuts.",p:160,c:"Bars",t:"nut",col:"#7a4528"},
+ {id:3,n:"Dark Chocolate",d:"Intense 70% cocoa for true chocolate lovers.",p:150,c:"Bars",t:"bar",col:"#33170b"},
+ {id:4,n:"Strawberry Bliss",d:"Pink strawberry chocolate with a fruity twist.",p:170,c:"Bars",t:"bar",col:"#e86a8a"},
+ {id:5,n:"Chocolate Cookies",d:"Crunchy cookies packed with chocolate chips.",p:140,c:"Treats",t:"cookie",col:"#c98a3d"},
+ {id:6,n:"Chocolate Truffles",d:"Melt-in-mouth cocoa-dusted truffles (box of 6).",p:250,c:"Treats",t:"truffle",col:"#4a2616"}
+];
+function art(x){
+ const c=x.col;
+ if(x.t==="cookie")return `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="${c}"/><circle cx="50" cy="50" r="42" fill="none" stroke="#8a5a1f" stroke-width="3"/>${[[35,35],[62,38],[45,60],[68,62],[30,60],[55,25]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="6" fill="#3a1b0e"/>`).join("")}</svg>`;
+ if(x.t==="truffle")return `<svg viewBox="0 0 100 100">${[[30,35],[68,35],[50,68]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="21" fill="${c}"/><circle cx="${a[0]-6}" cy="${a[1]-7}" r="6" fill="#fff" opacity=".3"/>`).join("")}</svg>`;
+ let cells="";for(let i=0;i<3;i++)for(let j=0;j<4;j++)cells+=`<rect x="${22+j*14}" y="${14+i*24}" width="11" height="20" rx="3" fill="#fff" opacity=".13"/>`;
+ let nuts=x.t==="nut"?[[30,30],[62,50],[44,72]].map(a=>`<circle cx="${a[0]}" cy="${a[1]}" r="6" fill="#d9a35f"/>`).join(""):"";
+ return `<svg viewBox="0 0 100 100"><rect x="18" y="8" width="64" height="86" rx="10" fill="${c}"/><rect x="18" y="8" width="64" height="86" rx="10" fill="none" stroke="#00000033" stroke-width="2"/>${cells}${nuts}<path d="M24 14q10-4 20-2" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" fill="none"/></svg>`;
+}
+let cart={},cat="All",term="";
+const $=s=>document.querySelector(s),fmt=n=>"₹"+n;
+function render(){
+ const l=P.filter(x=>(cat==="All"||x.c===cat)&&x.n.toLowerCase().includes(term));
+ $("#grid").innerHTML=l.length?l.map(x=>`<div class="card rv in"><div class="art">${art(x)}</div><div class="in"><h3>${x.n}</h3><p>${x.d}</p><div class="row"><span class="price">${fmt(x.p)}</span><button class="add" data-id="${x.id}">Add to Cart</button></div></div></div>`).join(""):"<p style='grid-column:1/-1;text-align:center'>No chocolates found 🍫</p>";
+}
+function drawCart(){
+ const ids=Object.keys(cart);let tot=0,n=0,msg="Hi Kani Chocolates! I’d like to order:\n";
+ $("#items").innerHTML=ids.length?ids.map(i=>{const x=P.find(p=>p.id==i),q=cart[i];tot+=x.p*q;n+=q;msg+=`• ${x.n} × ${q} = ${fmt(x.p*q)}\n`;
+  return `<div class="it"><b>${x.n}<br><small>${fmt(x.p)}</small></b><div class="q"><button data-m="${i}">−</button><span>${q}</span><button data-a="${i}">+</button></div><button class="rm" data-r="${i}" aria-label="Remove">🗑️</button></div>`}).join(""):"<p>Your cart is empty. Add something sweet! 🍫</p>";
+ $("#total").textContent=fmt(tot);$("#cnt").textContent=n;
+ $("#checkout").href=n?`https://wa.me/${WA}?text=${encodeURIComponent(msg+"Total: "+fmt(tot))}`:"#";
+}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1600)}
+function open(o){$("#cart").classList.toggle("open",o);$("#shade").style.display=o?"block":"none"}
+document.addEventListener("click",e=>{
+ const t=e.target,d=t.dataset;
+ if(d.id){cart[d.id]=(cart[d.id]||0)+1;drawCart();toast("Added to cart ❤️")}
+ if(d.a){cart[d.a]++;drawCart()}
+ if(d.m){if(--cart[d.m]<=0)delete cart[d.m];drawCart()}
+ if(d.r){delete cart[d.r];drawCart()}
+ if(d.c){cat=d.c;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===t));render()}
+ if(t.closest(".links a"))$("#links").classList.remove("open");
+});
+$("#q").oninput=e=>{term=e.target.value.toLowerCase();render()};
+$("#openCart").onclick=()=>open(true);$("#closeCart").onclick=$("#shade").onclick=()=>open(false);
+$("#burger").onclick=()=>$("#links").classList.toggle("open");
+$("#wa").href=`https://wa.me/${WA}?text=${encodeURIComponent("Hi Kani Chocolates! I’d like to place an order 🍫")}`;
+$("#form").onsubmit=e=>{e.preventDefault();window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`Hi, I’m ${$("#fn").value} (${$("#fp").value}). ${$("#fm").value}`)}`,"_blank");e.target.reset();toast("Thank you! 💌")};
+const io=new IntersectionObserver(a=>a.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+render();drawCart();
+</script>
+</body>
+</html>
